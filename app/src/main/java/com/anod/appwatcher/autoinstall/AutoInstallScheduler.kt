@@ -32,7 +32,7 @@ object AutoInstallScheduler {
                             .setRequiresBatteryNotLow(true)
                             .build()
                     )
-                    .setBackoffPolicy(BackoffPolicy.EXPONENTIAL, 15, TimeUnit.MINUTES)
+                    .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 15, TimeUnit.MINUTES)
                     .build()
                 workManager.enqueueUniqueWork("auto-install-${app.packageName}", ExistingWorkPolicy.REPLACE, request)
             }
