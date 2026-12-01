@@ -14,6 +14,7 @@ import com.anod.appwatcher.accounts.AuthTokenUnavailableException
 import com.anod.appwatcher.accounts.DeviceRegistrationException
 import com.anod.appwatcher.accounts.DeviceRegistrationNotification
 import com.anod.appwatcher.accounts.PlaySessionCoordinator
+import com.anod.appwatcher.autoinstall.AutoInstallScheduler
 import com.anod.appwatcher.backup.gdrive.GDriveSilentSignIn
 import com.anod.appwatcher.backup.gdrive.GDriveSync
 import com.anod.appwatcher.database.AppListTable
@@ -253,6 +254,7 @@ class UpdateCheck(
         }
 
         notifyIfNeeded(manualSync, updatedApps, schedule)
+        AutoInstallScheduler.enqueue(context.actual, updatedApps)
 
         performMaintenance(manualSync, now)
 

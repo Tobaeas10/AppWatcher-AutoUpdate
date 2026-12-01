@@ -101,6 +101,8 @@ import com.anod.appwatcher.compose.AppInfoIcon
 import com.anod.appwatcher.compose.AppTheme
 import com.anod.appwatcher.compose.BackArrowIconButton
 import com.anod.appwatcher.compose.DeleteNotice
+import com.anod.appwatcher.autoinstall.AutoInstallStore
+import com.anod.appwatcher.autoinstall.ShizukuAccess
 import com.anod.appwatcher.compose.DropdownMenuAction
 import com.anod.appwatcher.compose.InstalledSignIcon
 import com.anod.appwatcher.compose.OpenAppIcon
@@ -891,6 +893,10 @@ private fun DetailsTopAppBar(
     contentColor: Color = MaterialTheme.colorScheme.onPrimary,
 ) {
     var showDeleteNotice by remember { mutableStateOf(false) }
+    val autoInstallContext = LocalContext.current
+    val autoInstallStore = remember { AutoInstallStore(autoInstallContext) }
+    val autoInstallPackage = screenState.app?.packageName ?: ""
+    var autoInstallEnabled by remember(autoInstallPackage) { mutableStateOf(autoInstallStore.isEnabled(autoInstallPackage)) }
     val isTitleVisible by remember(titleVisibility) {
         derivedStateOf { titleVisibility > 0.0f }
     }
@@ -1023,6 +1029,23 @@ private fun DetailsTopAppBar(
                 )
 
                 if (screenState.packageInfo.isInstalled) {
+                    if (autoInstallPackage.isNotEmpty()) {
+                        DropdownMenuItem(
+                            text = {
+                                Text(
+                                    text = stringResource(id = R.string.auto_install_updates),
+                                    modifier = Modifier.padding(horizontal = 8.dp)
+                                )
+                            },
+                            trailingIcon = { Checkbox(checked = autoInstallEnabled, onCheckedChange = null) },
+                            onClick = {
+                                autoInstallEnabled = !autoInstallEnabled
+                                autoInstallStore.set(autoInstallPackage, autoInstallEnabled)
+                                if (autoInstallEnabled) ShizukuAccess.requestPermission()
+                                dismiss()
+                            }
+                        )
+                    }
                     if (screenState.isPackageEnabled) {
                         DropdownMenuItem(
                             text = {

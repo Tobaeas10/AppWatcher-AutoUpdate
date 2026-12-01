@@ -1,0 +1,30 @@
+name: Build debug APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - name: Debug google-services
+        run: cp google-services.json.debug app/google-services.json
+
+      - name: Build
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appwatcher-autoinstall-debug
+          path: app/build/outputs/apk/debug/*.apk

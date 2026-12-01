@@ -59,6 +59,7 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        aidl = true
     }
 
     signingConfigs {
@@ -156,6 +157,8 @@ dependencies {
     implementation(libs.androidx.palette)
     implementation(libs.work.runtime)
     implementation(libs.work.runtime.ktx)
+    implementation(libs.shizuku.api)
+    implementation(libs.shizuku.provider)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.emoji2)

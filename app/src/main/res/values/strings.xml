@@ -261,4 +261,6 @@
     <string name="diagnostics_record">Record local diagnostic logs</string>
     <string name="diagnostics_retained_summary">Oldest (UTC): %1$s\nSize: %2$s\nDropped events: %3$d; storage failures: %4$d</string>
     <string name="diagnostics_error">Diagnostic storage or sharing failed. Check available storage and try again.</string>
+    <string name="auto_install_updates">Auto-install updates</string>
+    <string name="auto_install_shizuku_needed">Start Shizuku and grant access to auto-install</string>
 </resources>
