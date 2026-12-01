@@ -255,6 +255,7 @@ class UpdateCheck(
 
         notifyIfNeeded(manualSync, updatedApps, schedule)
         AutoInstallScheduler.enqueue(context.actual, updatedApps)
+        AutoInstallScheduler.enqueuePending(context.actual, database)
 
         performMaintenance(manualSync, now)
 
